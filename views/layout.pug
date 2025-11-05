@@ -1,0 +1,36 @@
+doctype html
+
+html(lang="en-US")
+
+  head
+    title Shopping List App
+    meta(charset="UTF-8")
+    link(rel="stylesheet" href="//fonts.googleapis.com/css?family=PT+Sans")
+    script(src="/javascripts/application.js")
+
+  body
+    header
+      h1 Shopping List Tracker
+      block headerLinks
+
+    main
+        - let kinds = Object.keys(flash || {});
+        if kinds.length > 0
+          ul
+            each kind in kinds
+              each message in flash[kind]
+                li.flash(class=kind)= message
+            
+        block main
+    
+    footer  
+
+      block footer 
+
+
+      block signIn  
+        form(action="/users/signout" method="post")
+          fieldset.actions  
+            p Signed in as #{username}.
+            button Sign Out 
+

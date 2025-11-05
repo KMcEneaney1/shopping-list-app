@@ -1,0 +1,26 @@
+extends layout 
+
+block main 
+  section#shoppingLists
+    header
+      h2 Editing List: #{listInfo.list_title}
+      ul  
+        li
+          form.delete(action =`/stores/${listInfo.store_id}/${listInfo.id}/destroy` method="post")
+            button.delete(type = "submit") Delete List
+
+
+  form(action=`/stores/${listInfo.store_id}/${listInfo.id}` method='post')
+   dl  
+      dt  
+        label(for="shoppingListTitle") Enter the new title for your shopping list: 
+      dd 
+        input(type="text"
+              id="shoppingListTitle"
+              name="shoppingListTitle"
+              placeholder="Shopping List Title"
+              value = shoppingListTitle || listInfo.list_title)
+    
+      fieldset.actions  
+        input(type='submit' value='Save')
+        a(href=`/stores/${listInfo.store_id}/${listInfo.id}`) Cancel

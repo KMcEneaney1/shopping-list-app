@@ -1,0 +1,38 @@
+extends layout
+
+block main
+  if shoppingLists === undefined || shoppingLists.length === 0
+    h2 Shopping Lists for #{storeInfo.store_title}
+      p#no_list You don't have any lists. Why not create one?
+  else
+    ul#lists 
+      h2 Shopping Lists for #{storeInfo.store_title}
+        p Click on a list to add items, edit or delete.
+      each list in shoppingLists  
+        a(href=`/stores/${list.store_id}/${list.id}`)
+          h2= list.list_title
+
+
+block headerLinks
+  .actions 
+    a.add(href=`/stores`) All Stores
+  .actions 
+    a.add(href=`/stores/${storeInfo.id}/editStore`) Edit Store 
+  .actions
+    a.add(href=`/stores/${storeInfo.id}/newList`) New List
+
+block footer 
+  ul 
+    if current > 1
+      li
+        a(href=`/stores/${storeInfo.id}?page=${parseInt(current) - 1}`) Previous         
+    - var i = 1 
+    while i <= totalPages
+      li
+        a(href=`/stores/${storeInfo.id}?page=${i}`)= i++  
+    if current < totalPages
+      li
+       a(href=`/stores/${storeInfo.id}?page=${parseInt(current) + 1}`) Next 
+
+
+

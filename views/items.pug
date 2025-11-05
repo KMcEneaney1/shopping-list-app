@@ -1,0 +1,41 @@
+extends layout
+
+block main
+  if shoppingItems === undefined || shoppingItems.length === 0
+    h2 #{listInfo.store_title} List: #{listInfo.list_title}
+      p#no_list You don't have any items. Why not add some?
+  else
+    ul#lists 
+      h2 #{listInfo.store_title} List: #{listInfo.list_title} 
+        p Click on individual item to edit or delete.
+        each item in shoppingItems  
+          li
+            a(href=`/stores/${listInfo.store_id}/${listInfo.id}/${item.id}/editItem`) #{item.item_title}
+
+
+block headerLinks
+  .actions
+    a.add(href=`/stores/${listInfo.store_id}/newList`) New List
+  .actions 
+    a.add(href=`/stores`) All Stores
+  .actions 
+    a.add(href=`/stores/${listInfo.store_id}`) #{listInfo.store_title} Lists
+  .actions 
+    a.add(href=`/stores/${listInfo.store_id}/${listInfo.id}/edit`) Edit List 
+  .actions 
+    a.add(href=`/stores/${listInfo.store_id}/${listInfo.id}/addItem`) Add Item
+
+
+
+block footer 
+  ul 
+    if current > 1
+      li
+        a(href=`/stores/${listInfo.store_id}/${listInfo.id}?page=${parseInt(current) - 1}`) Previous       
+    - var i = 1 
+    while i <= totalPages
+      li
+        a(href=`/stores/${listInfo.store_id}/${listInfo.id}?page=${i}`)= i++  
+    if current < totalPages
+      li
+        a(href=`/stores/${listInfo.store_id}/${listInfo.id}?page=${parseInt(current) + 1}`) Next 

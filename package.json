@@ -1,0 +1,29 @@
+{
+  "name": "shoppinglistapp",
+  "version": "1.0.0",
+  "description": "Create a new database called `shoppingApp` using the PostgreSQL command line tools   > $ createdb shoppingApp Import `schema.sql` file into `shoppingApp` database   > $ psql -d shoppingApp < schema.sql Import `seed-data.sql` located in the `lib` folder into `shoppingApp` database   > $ psql -d shoppingApp < lib/seed-data.sql Import `users.sql` located in the `lib` folder into `shoppingApp` database   > $ psql -d shoppingApp < lib/users.sql",
+  "main": "shoppingListApp.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "npx nodemon shoppingListApp.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "connect-loki": "^1.2.0",
+    "express": "^4.19.2",
+    "express-flash": "^0.0.2",
+    "express-session": "^1.18.0",
+    "express-validator": "^7.2.0",
+    "morgan": "^1.10.0",
+    "pg": "^8.12.0",
+    "pug": "^3.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

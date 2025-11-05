@@ -1,0 +1,26 @@
+extends layout 
+
+block main 
+  section#shoppingStores
+    header
+      h2 Editing Store: #{storeInfo.store_title}
+      ul  
+        li
+          form.delete(action =`/stores/${storeInfo.id}/destroy` method="post")
+            button.delete(type = "submit") Delete Store
+
+
+  form(action=`/stores/${storeInfo.id}` method='post')
+   dl  
+      dt  
+        label(for="shoppingStoreTitle") Enter the new title for your shopping store: 
+      dd 
+        input(type="text"
+              id="shoppingStoreTitle"
+              name="shoppingStoreTitle"
+              placeholder="Shopping Store Title"
+              value = shoppingStoreTitle || storeInfo.store_title)
+    
+      fieldset.actions  
+        input(type='submit' value='Save')
+        a(href=`/stores/${storeInfo.id}`) Cancel
